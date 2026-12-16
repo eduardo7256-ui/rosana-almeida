@@ -20,18 +20,10 @@ var SERVICES = [
   {
     id: 'social',
     title: 'Maquiagem Social & Eventos',
-    meta: 'Formaturas, madrinhas, festas e ensaios · Pele blindada e luminosa',
+    meta: 'Formaturas, festas, eventos e ensaios · Pele blindada e luminosa',
     tag: 'Mais procurado',
     duration: '1h a 1h20 · Estúdio Esplanadinha, Governador Valadares/MG',
     note: 'Pele preparada com alta durabilidade, acabamento natural sofisticado e cílios inclusos.'
-  },
-  {
-    id: 'noivas',
-    title: 'Dia da Noiva (Produção Completa + Prévia)',
-    meta: 'Atendimento exclusivo, teste prévio e cronograma sob medida',
-    tag: 'Agenda 2026–2027',
-    duration: 'Prévia + Dia do casamento · Governador Valadares e região',
-    note: 'Produção atemporal pensada para brilhar ao vivo, nas fotos e durar toda a celebração.'
   },
   {
     id: 'sobrancelhas',
@@ -222,7 +214,6 @@ app.get('/sitemap.xml', function (req, res) {
     { loc: baseUrl + '/', freq: 'weekly', prio: '1.0' },
     { loc: baseUrl + '/agendamento', freq: 'weekly', prio: '0.95' },
     { loc: baseUrl + '/servicos', freq: 'monthly', prio: '0.90' },
-    { loc: baseUrl + '/noivas', freq: 'monthly', prio: '0.90' },
     { loc: baseUrl + '/sobre', freq: 'monthly', prio: '0.80' }
   ];
   var xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -257,7 +248,9 @@ function sendPage(fileName) {
 app.get(['/', '/index.html'], sendPage('index.html'));
 app.get(['/agendamento', '/agendamento.html'], sendPage('agendamento.html'));
 app.get(['/servicos', '/servicos.html'], sendPage('servicos.html'));
-app.get(['/noivas', '/noivas.html'], sendPage('noivas.html'));
+app.get(['/noivas', '/noivas.html'], function (req, res) {
+  res.redirect(301, '/servicos');
+});
 app.get(['/sobre', '/sobre.html'], sendPage('sobre.html'));
 
 // Fallback 404 amigável
