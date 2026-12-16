@@ -359,7 +359,7 @@
     updatePreview();
 
     let lastMsg = '';
-    bookingForm.addEventListener('submit', e => {
+    bookingForm.addEventListener('submit', async e => {
       e.preventDefault();
       if (!validate(bookingForm)) return;
       const sv = byId(sel.value);
@@ -371,6 +371,7 @@
       const local = ($('#ag-local', bookingForm)?.value || 'No estúdio (Esplanadinha)').trim();
       const obs = ($('#ag-obs', bookingForm)?.value || '').trim();
 
+      let resumoTexto = `${sv.title} · Data: ${dataFmt} (${periodo}) · ${local}`;
       lastMsg = [
         `Olá, Rosana! Gostaria de agendar um atendimento:`,
         `• *Serviço:* ${sv.title}`,
@@ -381,18 +382,37 @@
         `• *Local:* ${local}`,
         obs ? `• *Observações:* ${obs}` : ''
       ].filter(Boolean).join('\n');
+      let url = waLink(lastMsg);
 
-      const url = waLink(lastMsg);
+      // Envia para a API Node.js (/api/agendamento) quando disponível
+      try {
+        const resp = await fetch('/api/agendamento', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ service: sel.value, nome, whatsapp: whats, data: dataRaw, periodo, local, obs })
+        });
+        if (resp.ok) {
+          const apiData = await resp.json();
+          if (apiData && apiData.ok) {
+            if (apiData.mensagem) lastMsg = apiData.mensagem;
+            if (apiData.whatsapp_url) url = apiData.whatsapp_url;
+            if (apiData.resumo) resumoTexto = apiData.resumo;
+          }
+        }
+      } catch (_) {
+        // Fallback silencioso quando servido em hospedagem estática
+      }
+
       const first = nome.split(' ')[0] || '';
       const echo = $('[data-booking-echo]', bookingForm);
       if (echo) echo.textContent = first ? `, ${first}` : '';
       const summary = $('[data-booking-summary]', bookingForm);
-      if (summary) summary.textContent = `${sv.title} · Data: ${dataFmt} (${periodo}) · ${local}`;
+      if (summary) summary.textContent = resumoTexto;
       const waBtn = $('[data-booking-wa]', bookingForm);
       if (waBtn) waBtn.href = url;
       bookingForm.classList.add('is-done');
       window.open(url, '_blank', 'noopener');
-      toast('Abrindo o WhatsApp da Rosana com seu agendamento preenchido!');
+      toast('Agendamento registrado! Abrindo o WhatsApp da Rosana...');
     });
 
     const copyBtn = $('[data-booking-copy]', bookingForm);

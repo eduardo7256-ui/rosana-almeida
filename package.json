@@ -1,0 +1,16 @@
+{
+  "name": "rosana-almeida-site",
+  "version": "1.0.0",
+  "description": "Site oficial em Node.js + Express de Rosana Almeida — Maquiadora e Designer de Sobrancelhas em Governador Valadares/MG",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
