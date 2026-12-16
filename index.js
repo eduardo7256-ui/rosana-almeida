@@ -42,14 +42,6 @@ var SERVICES = [
     note: 'Tom personalizado para harmonizar com pele e cabelos, sem aspecto marcado.'
   },
   {
-    id: 'brow-lamination',
-    title: 'Brow Lamination & Reconstrução',
-    meta: 'Alinhamento, volume encorpado e tratamento nutritivo dos fios',
-    tag: 'Tendência editorial',
-    duration: '1h · Estúdio Esplanadinha',
-    note: 'Sobrancelhas mais cheias, alinhadas e com efeito lifting natural por semanas.'
-  },
-  {
     id: 'combo',
     title: 'Combo Maquiagem Social + Design de Sobrancelhas',
     meta: 'Preparação completa do olhar e da pele para o seu evento',
