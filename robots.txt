@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eduardo7256-ui.github.io/rosana-almeida/sitemap.xml
