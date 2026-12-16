@@ -308,7 +308,7 @@ body.bridal .btn--accent:hover { --bg: var(--rose-deep); }
   align-items: center; gap: clamp(24px, 4vw, 72px);
 }
 .hero__copy { position: relative; z-index: 3; }
-.hero__title { margin: 0 0 .5em; font-size: clamp(2.9rem, 7.2vw, 8.6rem); margin-right: -12%; }
+.hero__title { margin: 0 0 .5em; font-size: clamp(2.5rem, 6vw, 7.2rem); margin-right: -12%; }
 .hero__title .line:last-child > span { color: var(--ember); }
 .hero__lead { max-width: 36ch; color: var(--on-dark-soft); margin-bottom: 2.3em; }
 .hero__media { position: relative; margin: 0; justify-self: end; width: min(100%, calc((100svh - 230px) * .6667), 520px); }
