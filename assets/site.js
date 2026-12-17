@@ -20,11 +20,27 @@
   const SERVICES = [
     {
       id: 'social',
-      title: 'Maquiagem Social & Eventos',
-      meta: 'Formaturas, festas, eventos e ensaios · Pele blindada e luminosa',
+      title: 'Maquiagem e Penteados para Eventos',
+      meta: 'Formaturas, festas, eventos e ensaios · Pele iluminada, resistente e penteados',
       tag: 'Mais procurado',
       duration: '1h a 1h20 · Estúdio Esplanadinha, Governador Valadares/MG',
       note: 'Pele preparada com alta durabilidade, acabamento natural sofisticado e cílios inclusos.'
+    },
+    {
+      id: 'penteados',
+      title: 'Penteados para Eventos',
+      meta: 'Presos elegantes, semipresos, ondas polidas e produções sob medida',
+      tag: 'Eventos & Festas',
+      duration: '1h · Estúdio Esplanadinha, Governador Valadares/MG',
+      note: 'Penteados modernos com alta fixação e acabamento leve para durar toda a celebração.'
+    },
+    {
+      id: 'combo-make-penteado',
+      title: 'Combo Maquiagem + Penteado',
+      meta: 'Produção completa de maquiagem e penteado para o seu evento',
+      tag: 'Produção completa',
+      duration: '2h · Estúdio Esplanadinha, Governador Valadares/MG',
+      note: 'Harmonia total entre pele, olhar e cabelo para você chegar pronta ao evento.'
     },
     {
       id: 'sobrancelhas',
