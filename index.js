@@ -245,6 +245,13 @@ app.use('/assets', express.static(path.join(ROOT, 'assets'), {
   etag: true
 }));
 
+['/favicon.svg', '/favicon.ico', '/favicon-32x32.png', '/apple-touch-icon.png'].forEach(function (favRoute) {
+  app.get(favRoute, function (req, res) {
+    res.setHeader('Cache-Control', 'public, max-age=604800');
+    res.sendFile(path.join(ROOT, favRoute.slice(1)));
+  });
+});
+
 // ── Rotas Limpas + Compatibilidade .html ─────────────────────────────────
 function sendPage(fileName) {
   return function (req, res) {
