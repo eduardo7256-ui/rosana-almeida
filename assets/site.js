@@ -510,5 +510,119 @@
     });
   }
 
+  /* ---------- galeria editorial Antes & Depois (filtros + lightbox) ---------- */
+  $$('[data-ba-gallery]').forEach(gallery => {
+    const btns = $$('[data-ba-filter]', gallery);
+    const cards = $$('[data-ba-item]', gallery);
+    if (!btns.length || !cards.length) return;
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      const cat = btn.dataset.baFilter;
+      btns.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      cards.forEach(card => {
+        const show = cat === 'all' || card.dataset.baCat === cat;
+        card.hidden = !show;
+      });
+    }));
+  });
+
+  const baTriggers = $$('[data-ba-open]');
+  if (baTriggers.length) {
+    const lb = d.createElement('dialog');
+    lb.className = 'ba-lightbox';
+    lb.setAttribute('aria-label', 'Comparação ampliada Antes e Depois');
+    lb.innerHTML = `
+      <div class="ba-lb__head">
+        <p class="eyebrow" data-lb-cat>Resultado real</p>
+        <div class="ba-lb__controls">
+          <button class="ba-lb__btn" type="button" data-lb-prev aria-label="Resultado anterior">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3L5 8l5 5"/></svg>
+          </button>
+          <button class="ba-lb__btn" type="button" data-lb-next aria-label="Próximo resultado">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3l5 5-5 5"/></svg>
+          </button>
+          <button class="ba-lb__btn" type="button" data-lb-close aria-label="Fechar comparação">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 3l10 10M13 3L3 13"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="ba-lb__body">
+        <div class="ba-lb__media is-side" data-lb-media>
+          <figure class="ba-lb__pane">
+            <span class="ba-pill ba-pill--before">Antes</span>
+            <img data-lb-before src="" alt="">
+          </figure>
+          <figure class="ba-lb__pane">
+            <span class="ba-pill ba-pill--after">Depois</span>
+            <img data-lb-after src="" alt="">
+          </figure>
+        </div>
+        <div class="ba-lb__foot">
+          <div>
+            <h3 data-lb-title></h3>
+            <p data-lb-desc></p>
+          </div>
+          <a class="btn btn--ember btn--sm" data-lb-cta href="agendamento.html">Quero esse resultado ${ARROW}</a>
+        </div>
+      </div>
+    `;
+    d.body.appendChild(lb);
+
+    let activeList = [];
+    let activeIdx = 0;
+
+    const renderLb = () => {
+      const btn = activeList[activeIdx];
+      if (!btn) return;
+      const layout = btn.dataset.baLayout || 'side';
+      const media = $('[data-lb-media]', lb);
+      media.classList.toggle('is-side', layout !== 'stack');
+      media.classList.toggle('is-stack', layout === 'stack');
+      $('[data-lb-cat]', lb).textContent = `${btn.dataset.baCategory || 'Resultado real'} · ${String(activeIdx + 1).padStart(2, '0')} / ${String(activeList.length).padStart(2, '0')}`;
+      const imgB = $('[data-lb-before]', lb);
+      const imgA = $('[data-lb-after]', lb);
+      imgB.src = btn.dataset.baBefore;
+      imgB.alt = `Antes — ${btn.dataset.baTitle || 'Atendimento Rosana Almeida'}`;
+      imgA.src = btn.dataset.baAfter;
+      imgA.alt = `Depois — ${btn.dataset.baTitle || 'Atendimento Rosana Almeida'}`;
+      $('[data-lb-title]', lb).textContent = btn.dataset.baTitle || '';
+      $('[data-lb-desc]', lb).textContent = btn.dataset.baDesc || '';
+      $('[data-lb-cta]', lb).href = `agendamento.html?servico=${encodeURIComponent(btn.dataset.baService || 'social')}`;
+    };
+
+    const openLb = trigger => {
+      const scope = trigger.closest('[data-ba-gallery]') || d;
+      activeList = $$('[data-ba-open]', scope).filter(b => !b.closest('[data-ba-item]')?.hidden);
+      activeIdx = Math.max(0, activeList.indexOf(trigger));
+      renderLb();
+      if (typeof lb.showModal === 'function') lb.showModal();
+    };
+
+    baTriggers.forEach(btn => btn.addEventListener('click', () => openLb(btn)));
+    $('[data-lb-prev]', lb).addEventListener('click', () => {
+      if (!activeList.length) return;
+      activeIdx = (activeIdx - 1 + activeList.length) % activeList.length;
+      renderLb();
+    });
+    $('[data-lb-next]', lb).addEventListener('click', () => {
+      if (!activeList.length) return;
+      activeIdx = (activeIdx + 1) % activeList.length;
+      renderLb();
+    });
+    $('[data-lb-close]', lb).addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => {
+      if (e.target !== lb) return;
+      const r = lb.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) lb.close();
+    });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); $('[data-lb-prev]', lb).click(); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); $('[data-lb-next]', lb).click(); }
+    });
+  }
+
   tick();
 })();

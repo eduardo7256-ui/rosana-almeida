@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="34%" cy="28%" r="76%">
+      <stop offset="0%" stop-color="#2c1d18"/>
+      <stop offset="100%" stop-color="#140d0b"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11" fill="none" stroke="#d9ab72" stroke-opacity="0.46" stroke-width="1.4"/>
+  <text x="31" y="46.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="42" fill="#f7f0e7">R</text>
+  <path d="M47.5 13l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2z" fill="#e2723e"/>
+</svg>
