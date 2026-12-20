@@ -1275,3 +1275,349 @@ dialog.ba-lightbox[open] { animation: pop .55s var(--e-out); }
   .js .reveal, .js .reveal-img, .js .reveal-img img, .js [data-split] .line > span { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .marquee__track, .badge__ring, .float { animation: none !important; }
 }
+
+/* =====================================================================
+   CORRECAO MOBILE GLOBAL (<= 920px / <= 860px)
+   1. Corrige overflow do formulario de agendamento (Grid minmax(0, 1fr))
+   2. Desgruda card .hero__next ("AGENDA") dos botoes do Hero
+   3. Centraliza todos os textos e itens no mobile com espacamento amplo
+   ===================================================================== */
+.booking-grid {
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+}
+.booking-card,
+.booking-side,
+.studio-box,
+.booking-card .form,
+.booking-card .form__body,
+.booking-card .form__row,
+.booking-card .field {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.booking-card input,
+.booking-card select,
+.booking-card textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 920px) {
+  .booking-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+  .booking-side {
+    position: relative !important;
+    top: 0 !important;
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Evita qualquer overflow horizontal */
+  html, body, main, section {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  /* Hero: tira .hero__next do position:absolute para NAO grudar no botao WhatsApp */
+  .hero {
+    align-items: start;
+    padding-top: calc(var(--nav-h) + 12px) !important;
+    padding-bottom: 46px !important;
+    min-height: auto !important;
+  }
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+    justify-items: center !important;
+  }
+  .hero__copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .hero .eyebrow {
+    margin: 26px auto 1.1em !important;
+  }
+  .hero__title {
+    text-align: center !important;
+    margin-inline: auto !important;
+  }
+  .hero__lead {
+    text-align: center !important;
+    margin: 0 auto 1.8rem !important;
+    max-width: 34ch !important;
+  }
+  .hero__next {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 28px auto 0 !important;
+    width: calc(100% - 2 * var(--g)) !important;
+    max-width: 420px !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 10px !important;
+    padding: 16px 20px !important;
+    border-radius: 22px !important;
+  }
+  .hero__next span.txt {
+    white-space: normal !important;
+    text-align: center !important;
+    line-height: 1.5 !important;
+  }
+  .badge {
+    right: -12px !important;
+    bottom: 20% !important;
+    width: 96px !important;
+    height: 96px !important;
+  }
+
+  /* Centralizacao global de eyebrows, botoes, titulos e paragrafos */
+  .eyebrow {
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: .55rem !important;
+    margin-inline: auto !important;
+  }
+  .eyebrow::before {
+    width: 28px !important;
+    margin: 0 !important;
+  }
+  .btn-row {
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: .85rem !important;
+  }
+  .btn-row .btn {
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: normal !important;
+    line-height: 1.3 !important;
+    max-width: 100% !important;
+  }
+  .link-arrow {
+    justify-content: center !important;
+    margin-inline: auto !important;
+  }
+
+  /* Secoes gerais */
+  .section-head,
+  .section-head.split,
+  .manifesto,
+  .manifesto .narrow,
+  .gg__label,
+  .gg__final,
+  .gg__final > div,
+  .about-teaser,
+  .about-teaser__grid > div,
+  .facts,
+  .facts > div,
+  .quote,
+  .insta-head,
+  .offer-block,
+  .offer-block__body,
+  .awaits,
+  .shero,
+  .shero__grid > div,
+  .principles,
+  .principle,
+  .story,
+  .faq-wrap,
+  .faq-wrap .section-head,
+  .faq details summary,
+  .faq details .a,
+  .ba-section__head,
+  .ba-card,
+  .ba-card__body,
+  .ba-card__meta,
+  .booking-card,
+  .booking-side,
+  .studio-box,
+  .studio-info,
+  .studio-info li,
+  .service-preview,
+  .form__note,
+  .form__done,
+  .cta-final,
+  .footer,
+  .footer__grid,
+  .footer__about,
+  .footer__bottom,
+  .footer__legal {
+    text-align: center !important;
+  }
+
+  .section-head.split,
+  .shero__grid,
+  .about-teaser__grid,
+  .offer-block,
+  .awaits,
+  .story,
+  .insta-head {
+    justify-items: center !important;
+  }
+  .section-head .lead,
+  .shero__grid .lead,
+  .about-teaser .lead,
+  .about-teaser .muted,
+  .offer-block__body p,
+  .gg__final .lead,
+  .quote blockquote {
+    margin-inline: auto !important;
+    text-align: center !important;
+  }
+
+  .shero__grid > div,
+  .about-teaser__grid > div,
+  .insta-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+  }
+  .facts > div {
+    width: 100% !important;
+    align-items: center !important;
+  }
+
+  /* Lista de servicos (Home): centralizado e com espacamento */
+  .index li a {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: .65rem !important;
+    padding-block: 1.8rem !important;
+  }
+  .index__num,
+  .index__title,
+  .index__meta,
+  .index__arrow {
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  .index__thumb {
+    margin: .5rem auto 0 !important;
+  }
+
+  /* Chips, filtros e cards de servicos */
+  .event__chips,
+  .offer-block__chips,
+  .ba-filters,
+  .ba-card__meta,
+  .principle__tags {
+    justify-content: center !important;
+  }
+  .principles {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Agendamento mobile: 100% dentro da tela + centralizado */
+  .booking-card {
+    padding: 28px 18px !important;
+    width: 100% !important;
+    border-radius: 22px !important;
+  }
+  .booking-card .form__row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1.25rem !important;
+  }
+  .booking-card .field {
+    text-align: center !important;
+  }
+  .booking-card .field label {
+    text-align: center !important;
+    display: block !important;
+    width: 100% !important;
+  }
+  .booking-card input,
+  .booking-card select,
+  .booking-card textarea {
+    font-size: 16px !important;
+    padding-inline: 10px !important;
+  }
+  .booking-card .btn-row .btn,
+  .booking-card button[type="submit"] {
+    width: 100% !important;
+    padding: 1rem 1.15rem !important;
+    font-size: .74rem !important;
+  }
+  .studio-box {
+    padding: 24px 18px !important;
+    width: 100% !important;
+    border-radius: 22px !important;
+  }
+  .studio-info li {
+    justify-items: center !important;
+  }
+
+  /* FAQ mobile */
+  .faq summary {
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    gap: .8rem !important;
+  }
+  .faq .a p {
+    text-align: center !important;
+  }
+
+  /* Antes & Depois mobile */
+  .ba-grid,
+  .ba-grid--two {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* Rodape mobile 100% centralizado */
+  .footer__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center !important;
+    gap: 2rem !important;
+  }
+  .footer__about {
+    grid-column: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  .footer__grid ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: .5rem !important;
+  }
+  .footer__cta {
+    justify-content: center !important;
+  }
+  .footer__bottom {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: .9rem !important;
+    text-align: center !important;
+  }
+  .footer__legal {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+}
